@@ -1,0 +1,17 @@
+﻿quarter,amount_usd_m,measure,scenario
+Q1 FY26,2600.0,revenue,actual
+Q2 FY26,3200.0,revenue,actual
+Q3 FY26,3900.0,revenue,actual
+Q4 FY26,4300.0,revenue,actual
+Q1 FY26,1950.0,revenue,plan
+Q2 FY26,2000.0,revenue,plan
+Q3 FY26,2050.0,revenue,plan
+Q4 FY26,2100.0,revenue,plan
+Q1 FY26,936.0,gp,actual
+Q2 FY26,1312.0,gp,actual
+Q3 FY26,1716.0,gp,actual
+Q4 FY26,1978.0,gp,actual
+Q1 FY26,507.0,gp,plan
+Q2 FY26,520.0,gp,plan
+Q3 FY26,553.5,gp,plan
+Q4 FY26,567.0,gp,plan

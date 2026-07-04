@@ -1,0 +1,105 @@
+# ============================================================
+# Storage Sector Valuation Suite — unified input sheet
+# Focus: Sandisk (NASDAQ: SNDK) vs NAND/HDD peers MU, STX, WDC
+# All monetary figures in US$ millions unless noted.
+#
+# PROVENANCE DISCIPLINE
+#   confidence: HIGH = quoted market data with date
+#               MED  = last audited fiscal-year figure (approx.)
+#               LOW  = analyst-style approximation — REFRESH before real use
+#   Every figure carries as-of vintage. Full source table in README.
+#   Sector context (Jul 2026): NAND/HBM supercycle; MU crossed US$1T
+#   market cap (26 May 2026); glut-fear pullback in early July.
+# ============================================================
+
+as_of: 2026-07-04
+
+market_snapshot:                      # confidence: HIGH (quoted, dated)
+  SNDK: {price: 1762.01, mcap: 258400, quote_date: 2026-07-03,
+         wk52_low: 40.10, wk52_high: 2354.39}
+  MU:   {price: 978.56,  mcap: 1100000, quote_date: 2026-07-02,
+         note: "crossed US$1T mcap 2026-05-26 on HBM demand"}
+  STX:  {price: 824.52,  mcap: 183920, quote_date: 2026-07-03,
+         note: "YTD +185%"}
+  WDC:  {price: null,    mcap: 147140, quote_date: 2026-05-01,
+         note: "mcap vintage May-2026; ATH 746.23 on 2026-06-18; REFRESH price"}
+
+fundamentals_fy2025:                  # last audited FY, confidence: MED/LOW
+  SNDK: {fy_end: 2025-06, revenue: 7400,  ebitda: 900,   net_debt: 500,
+         confidence: MED-rev/LOW-ebitda, note: "trough NAND year, pre-supercycle"}
+  MU:   {fy_end: 2025-08, revenue: 37400, ebitda: 19000, net_debt: -1000,
+         confidence: MED, note: "HBM ramp year"}
+  STX:  {fy_end: 2025-06, revenue: 9100,  ebitda: 2400,  net_debt: 4500,
+         confidence: MED}
+  WDC:  {fy_end: 2025-06, revenue: 9500,  ebitda: 2700,  net_debt: 4000,
+         confidence: LOW, note: "HDD-only post SNDK spin"}
+
+# ---------------- SNDK operating model (3-statement + DCF) ----------------
+sndk_model:
+  shares_outstanding_m: 146.7         # mcap / price, cross-checked vs ~147m post-spin
+  base_year:                          # FY2025 audited base (trough)
+    revenue: 7400
+    gross_margin: 0.245
+    opex_pct_revenue: 0.170
+  drivers:                            # structural ratios, analyst-style
+    dna_pct_revenue: 0.080
+    capex_pct_revenue: 0.090          # fab-lite via JV, still capex-heavy sector
+    nwc_pct_revenue: 0.150
+    tax_rate: 0.15
+    interest_rate_debt: 0.060
+    interest_rate_cash: 0.030
+    opening_debt: 2000
+    opening_cash: 1500
+  scenarios:                          # cyclical paths: FY26E-FY30E
+    base:                             # supercycle peak then normalisation
+      label: "Base — supercycle peaks, then mean reversion"
+      revenue_growth: [0.90, 0.20, -0.18, -0.10, 0.08]
+      gross_margin:   [0.42, 0.40, 0.30, 0.26, 0.31]
+    bull:
+      label: "Bull — AI demand extends the cycle"
+      revenue_growth: [1.00, 0.35, 0.05, -0.05, 0.05]
+      gross_margin:   [0.44, 0.44, 0.38, 0.32, 0.34]
+    bear:
+      label: "Bear — supply glut, 2019-style bust"
+      revenue_growth: [0.75, -0.05, -0.30, -0.05, 0.10]
+      gross_margin:   [0.40, 0.30, 0.18, 0.16, 0.24]
+
+  wacc:
+    risk_free: 0.0435                 # US 10Y approx., early Jul 2026 — REFRESH
+    erp: 0.050
+    beta: 1.40                        # memory-cycle beta
+    cost_of_debt_pretax: 0.065
+    target_debt_to_value: 0.10
+  terminal:
+    growth: 0.030                     # Gordon
+    exit_ev_ebitda: 8.0               # through-cycle storage exit multiple
+
+# ---------------- LBO template (illustrative take-private) ----------------
+lbo:
+  # Mechanics demonstration at a NORMALISED entry, not today's supercycle price.
+  # Memory cyclicals are atypical LBO targets — the point is the machinery.
+  ltm_ebitda_normalised: 1500         # through-cycle EBITDA assumption
+  entry_multiple: 8.0
+  txn_fees_pct: 0.020
+  tranches:
+    term_loan_b: {leverage_x: 3.0, rate: 0.090, cash_sweep: 1.00}
+    senior_notes: {leverage_x: 1.5, rate: 0.105, cash_sweep: 0.00}
+  ebitda_path: [1500, 1800, 1400, 1150, 1600]   # cyclical, not straight-line
+  capex_pct_ebitda: 0.35
+  nwc_pct_ebitda_change: 0.10
+  tax_rate: 0.15
+  management_promote: 0.10            # share of exit equity gain above entry
+  exit_year: 5
+  exit_multiple_grid: [6.0, 7.0, 8.0, 9.0, 10.0]
+
+# ---------------- FP&A variance module (Power BI / Excel feed) -------------
+variance_fy2026:
+  # Actuals = supercycle ramp (illustrative, consistent with sector reporting);
+  # Plan = pre-cycle budget built off FY25 trough (+8% p.a.) — the point of the
+  # exhibit is HOW to decompose a beat, not the precise numbers.
+  quarters: [Q1 FY26, Q2 FY26, Q3 FY26, Q4 FY26]
+  revenue_actual: [2600, 3200, 3900, 4300]
+  revenue_plan:   [1950, 2000, 2050, 2100]
+  gm_actual: [0.36, 0.41, 0.44, 0.46]
+  gm_plan:   [0.26, 0.26, 0.27, 0.27]
+  bridge_price_volume_mix: [0.62, 0.28, 0.10]   # ASP / bit growth / mix share of beat

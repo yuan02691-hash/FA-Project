@@ -1,0 +1,12 @@
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# os / editors
+Thumbs.db
+.DS_Store
+~$*.xlsx
+
+# note: outputs/, powerbi/data/ and the .xlsx ARE committed — they are deliverables
